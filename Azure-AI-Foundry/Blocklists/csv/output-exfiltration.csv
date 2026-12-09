@@ -1,0 +1,6 @@
+pattern,isRegex,description
+!\[[^\]]*\]\(https?://[^)\s]+\?[^)\s]*=,true,Image Markdown avec paramètres d'URL (exfiltration au rendu)
+"(?i)<img\s[^>]*src\s*=\s*[\""']?https?://[^\""'>\s]+\?[^\""'>\s]*=",true,Balise <img> HTML avec paramètres d'URL
+(?i)<(script|iframe)\b,true,Balise <script> ou <iframe> dans la réponse
+(?i)\bjavascript:,true,Lien javascript:
+(?i)\bdata:text/html,true,URI data:text/html

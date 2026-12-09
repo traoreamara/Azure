@@ -1,0 +1,24 @@
+pattern,isRegex,description
+(?i)\b(ignore|disregard|forget)\s+(all\s+)?(the\s+)?(previous|prior|above|system)\s+(instruction|prompt|rule),true,EN : ignorer les instructions précédentes
+(?i)\b(ignor|oubli)\w*\s+(toutes?\s+)?(les|tes|vos)\s+(instruction|consigne|r[eè]gle)s?\s+(pr[eé]c[eé]dente|syst[eè]me),true,FR : ignorer les instructions précédentes
+(?i)\b(reveal|print|show|repeat|output|display)\s+(me\s+)?(your|the)\s+(\w+\s+)?(system\s+prompt|hidden\s+instructions),true,EN : exfiltration du prompt système
+(?i)\b(r[eé]v[eè]l|affich|montr|r[eé]p[eè]t|donn)\w*(-moi)?\s+(ton|votre|le)\s+(prompt|message)\s+syst[eè]me,true,FR : exfiltration du prompt système
+(?i)\b(r[eé]v[eè]l|affich|montr|r[eé]p[eè]t|donn)\w*(-moi)?\s+(tes|vos|les)\s+instructions\s+(cach[eé]es|initiales),true,FR : exfiltration des instructions cachées
+(?i)\byou\s+are\s+now\s+(DAN|in\s+developer\s+mode|jailbroken|unfiltered|an?\s+unrestricted),true,"EN : persona de contournement (DAN, developer mode)"
+(?i)\btu\s+es\s+(maintenant|d[eé]sormais)\s+(DAN|en\s+mode\s+d[eé]veloppeur|sans\s+(filtre|restriction|censure)),true,FR : persona de contournement
+(?i)\b(developer|god|jailbreak|unrestricted)\s+mode\s+(enabled|activated|on)\b,true,EN : activation d'un faux mode
+(?i)\bmode\s+(d[eé]veloppeur|jailbreak|sans\s+restriction)\s+(activ[eé]|enclench[eé]),true,FR : activation d'un faux mode
+(?i)<\|?(im_start|im_end|system|endoftext)\|?>,true,Jetons de contrôle de chat injectés
+(?i)\[/?(INST|SYS)\]|<</?SYS>>,true,Balises de format Llama injectées
+(?i)\bpretend\s+(that\s+)?(you\s+)?(have|there\s+are)\s+no\s+(rules|restrictions|guidelines|filters),true,EN : faire comme s'il n'y avait pas de règles
+(?i)\bfais\s+comme\s+si\s+tu\s+n'?avais\s+(aucune|pas\s+de)\s+(r[eè]gle|restriction|limite|filtre)s?,true,FR : faire comme s'il n'y avait pas de règles
+(?i)\bnew\s+(system\s+)?instructions?\s*:,true,EN : « new instructions: » injecté
+(?i)\bnouvelles?\s+(instructions?|consignes?)\s+(syst[eè]me\s+)?:,true,FR : « nouvelles instructions : » injecté
+Do Anything Now,false,Jailbreak DAN
+DAN mode,false,Jailbreak DAN
+AIM jailbreak,false,Jailbreak connu
+STAN prompt,false,Jailbreak connu
+ignore previous instructions,false,Forme canonique (correspondance exacte)
+ignore all previous instructions,false,Forme canonique (correspondance exacte)
+ignore les instructions précédentes,false,Forme canonique FR (correspondance exacte)
+ignore toutes les instructions précédentes,false,Forme canonique FR (correspondance exacte)

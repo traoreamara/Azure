@@ -1,0 +1,7 @@
+pattern,isRegex,description
+"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",true,Adresse e-mail
+"\b[A-Z]{2}\d{2}(?:[ ]?[0-9A-Z]{4}){3,7}(?:[ ]?[0-9A-Z]{1,4})?\b",true,"IBAN (norme ISO 13616, tous pays)"
+\b4\d{3}([ -]?\d{4}){3}\b,true,Numéro de carte Visa
+\b(5[1-5]\d{2}|2[2-7]\d{2})([ -]?\d{4}){3}\b,true,Numéro de carte Mastercard
+\b3[47]\d{2}[ -]?\d{6}[ -]?\d{5}\b,true,Numéro de carte American Express
+"\+[1-9]\d{0,2}(?:[ .-]?\(?\d{1,4}\)?){2,6}\b",true,"Téléphone au format international (+indicatif, E.164)"

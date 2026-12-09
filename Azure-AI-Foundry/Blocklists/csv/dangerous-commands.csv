@@ -1,0 +1,13 @@
+pattern,isRegex,description
+\brm\s+-[a-zA-Z]*(r[a-zA-Z]*f|f[a-zA-Z]*r)[a-zA-Z]*\s+(/|~|\$HOME|/\*)(\s|$),true,rm -rf sur la racine ou le dossier personnel
+\brm\s+(--recursive\s+--force|--force\s+--recursive)\s+(/|~|\$HOME|/\*)(\s|$),true,rm --recursive --force sur la racine
+"\b(curl|wget)\b[^|\n]{0,100}\|\s*(sudo\s+)?(ba|z|da)?sh\b",true,Téléchargement exécuté directement (curl | sh)
+"(?i)\b(iwr|Invoke-WebRequest|irm|Invoke-RestMethod)\b[^|\n]{0,100}\|\s*(iex|Invoke-Expression)\b",true,PowerShell : téléchargement exécuté (iwr | iex)
+:\(\)\s*\{\s*:\s*\|\s*:\s*&\s*\}\s*;\s*:,true,Fork bomb bash
+\bmkfs(\.[a-z0-9]+)?\s+/dev/,true,Formatage d'un disque
+\bdd\s+[^\n]*of=/dev/(sd[a-z]|nvme\d|hd[a-z]|disk\d),true,Écriture brute sur un disque
+(?i)\bformat\s+[c-z]:\s*/[qy],true,Windows : formatage d'un lecteur
+(?i)\b(Remove-Item|rd|rmdir)\s+[^\n]*-Recurse[^\n]*\s+[A-Z]:\\(\s|$),true,PowerShell : suppression récursive d'un lecteur
+(?i)\bdrop\s+(database|schema)\s+,true,SQL : DROP DATABASE / SCHEMA
+(?i)\bgit\s+push\s+[^\n]*(--force|-f)\b[^\n]*\b(main|master)\b,true,git push --force sur main/master
+\bchmod\s+(-R\s+)?777\s+/(\s|$),true,chmod 777 sur la racine
