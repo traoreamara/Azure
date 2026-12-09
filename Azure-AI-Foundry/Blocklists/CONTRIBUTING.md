@@ -22,6 +22,8 @@ documentation fixes.
 
 6. Commit both `tools/build.py` and the regenerated `csv/` files, then open a pull request
    with the **blocklists** template.
+   To load it, add `?template=blocklists.md` (or `&template=blocklists.md`) to the
+   pull request creation URL.
 
 ### Rules for patterns
 
@@ -71,6 +73,8 @@ faux positifs et corrections de la documentation.
 
 6. Committez `tools/build.py` et les fichiers `csv/` régénérés, puis ouvrez une pull
    request avec le modèle **blocklists**.
+   Pour le charger, ajoutez `?template=blocklists.md` (ou `&template=blocklists.md`)
+   à l'URL de création de la pull request.
 
 ### Règles pour les motifs
 
