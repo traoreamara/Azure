@@ -1,9 +1,23 @@
 # Community blocklists for AI guardrails (Microsoft Foundry and others)
 
+[![Blocklists tests](https://github.com/traoreamara/Azure/actions/workflows/blocklists.yml/badge.svg)](https://github.com/traoreamara/Azure/actions/workflows/blocklists.yml)
+[![Lists: CC0 1.0](https://img.shields.io/badge/lists-CC0%201.0-lightgrey.svg)](LICENSE-CC0)
+[![Scripts: MIT](https://img.shields.io/badge/scripts-MIT-blue.svg)](LICENSE-MIT)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
 *[Français](README.fr.md) · English*
 
-A set of ready-to-import CSV blocklists that complement the content filters of an
-AI platform. Version 0.3, patterns in English and French.
+**Free, tested, ready-to-import blocklists that add a first line of defence to your
+LLM apps:** block prompt injection and jailbreak attempts, and stop API keys, secrets,
+personal data, data-exfiltration links and destructive shell commands from leaking
+through model output.
+
+- Import into **Microsoft Foundry / Azure OpenAI** content filters with the portal upload
+  button or one script, and reuse in any platform that accepts term or regex lists.
+- 64 patterns in 5 lists, each one covered by automated tests (must-block and
+  must-not-block samples).
+- Public domain (CC0) lists, open to contributions: new patterns and false-positive
+  reports are welcome.
 
 > **Status: draft.** Patterns are tested against sample inputs (see below),
 > but not yet on a live Foundry resource.

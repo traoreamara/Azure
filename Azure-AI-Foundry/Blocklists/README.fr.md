@@ -1,5 +1,10 @@
 # Blocklists communautaires pour les guardrails d'IA (Microsoft Foundry et autres)
 
+[![Tests](https://github.com/traoreamara/Azure/actions/workflows/blocklists.yml/badge.svg)](https://github.com/traoreamara/Azure/actions/workflows/blocklists.yml)
+[![Listes : CC0 1.0](https://img.shields.io/badge/listes-CC0%201.0-lightgrey.svg)](LICENSE-CC0)
+[![Scripts : MIT](https://img.shields.io/badge/scripts-MIT-blue.svg)](LICENSE-MIT)
+[![Contributions bienvenues](https://img.shields.io/badge/contributions-bienvenues-brightgreen.svg)](CONTRIBUTING.md#français)
+
 *Français · [English](README.md)*
 
 Jeu de blocklists prêtes à importer, en CSV, pour compléter les filtres de contenu
