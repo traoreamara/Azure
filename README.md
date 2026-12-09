@@ -9,7 +9,7 @@ Practical, reusable content for Microsoft Azure security and AI, shared with the
 | Folder | What's inside |
 |---|---|
 | [Azure-AI-Foundry/Blocklists](Azure-AI-Foundry/Blocklists/README.md) | Tested CSV blocklists for AI guardrails (Microsoft Foundry / Azure OpenAI content filters): prompt injection and jailbreak, secrets and API keys, personal data, data exfiltration, destructive commands. |
-| [Azure-Sentinel/ASIM](Azure-Sentinel/ASIM) | Notes on the Advanced Security Information Model (ASIM). |
+| [Azure-Sentinel/ASIM](Azure-Sentinel/ASIM) | Advanced Security Information Model (ASIM) resources (work in progress). |
 | [Azure-Sentinel/Labs](Azure-Sentinel/Labs) | Hands-on labs, such as a custom connector that collects Entra ID (Azure AD) sign-in and audit logs from Microsoft Graph, with parser schemas. |
 | [Azure-Sentinel/Threat Intelligence](Azure-Sentinel/Threat%20Intelligence) | Threat intelligence integrations, such as MISP to Microsoft Sentinel. |
 
