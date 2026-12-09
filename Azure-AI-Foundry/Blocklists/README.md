@@ -1,30 +1,32 @@
-# Blocklists communautaires pour les guardrails d'IA (Microsoft Foundry et autres)
+# Community blocklists for AI guardrails (Microsoft Foundry and others)
 
-*Français · [English](README.en.md)*
+*[Français](README.fr.md) · English*
 
-Jeu de blocklists prêtes à importer, en CSV, pour compléter les filtres de contenu
-d'une plateforme d'IA. Version 0.3, langues français et anglais.
+A set of ready-to-import CSV blocklists that complement the content filters of an
+AI platform. Version 0.3, patterns in English and French.
 
-> **Statut : brouillon.** Les motifs sont testés sur des exemples (voir plus bas),
-> mais pas encore sur une ressource Foundry réelle.
+> **Status: draft.** Patterns are tested against sample inputs (see below),
+> but not yet on a live Foundry resource.
 
-## Contenu
+## Contents
 
-| Fichier | Thème | Où l'appliquer | Entrées |
+| File | Topic | Apply to | Entries |
 |---|---|---|---|
-| `csv/prompt-injection-fr-en.csv` | Injection de prompt et jailbreak (FR + EN) | Prompt (entrée) | 23 |
-| `csv/secrets-credentials.csv` | Clés d'API, jetons, clés privées, mots de passe | Sortie surtout, entrée en option | 18 |
-| `csv/pii-universal.csv` | Données personnelles à format universel : e-mail, IBAN (tous pays), cartes Visa / Mastercard / Amex, téléphone au format international (+indicatif) | Sortie | 6 |
-| `csv/output-exfiltration.csv` | Exfiltration par rendu Markdown/HTML (images piégées, `<script>`, `javascript:`) | Sortie | 5 |
-| `csv/dangerous-commands.csv` | Commandes destructrices pour agents (`rm -rf /`, `curl \| sh`, `DROP DATABASE`…) | Sortie | 12 |
+| `csv/prompt-injection-fr-en.csv` | Prompt injection and jailbreak (EN + FR) | Prompt (input) | 23 |
+| `csv/secrets-credentials.csv` | API keys, tokens, private keys, passwords | Mainly output, optionally input | 18 |
+| `csv/pii-universal.csv` | Personal data with a universal format: email, IBAN (all countries), Visa / Mastercard / Amex cards, international phone numbers (+country code) | Output | 6 |
+| `csv/output-exfiltration.csv` | Exfiltration through Markdown/HTML rendering (tracking images, `<script>`, `javascript:`) | Output | 5 |
+| `csv/dangerous-commands.csv` | Destructive commands for agents (`rm -rf /`, `curl \| sh`, `DROP DATABASE`…) | Output | 12 |
 
-Les formats propres à un pays (numéro de sécurité sociale, téléphone national,
-pièce d'identité…) sont volontairement absents : une liste par pays n'a de sens que
-si elle couvre tous les pays, sinon elle donne une fausse impression de protection.
+Country-specific formats (social security numbers, national phone numbers, ID
+documents…) are deliberately left out: a per-country list only makes sense if it
+covers every country, otherwise it gives a false sense of protection.
 
-## Format des CSV
+The `description` column of each CSV is written in French.
 
-UTF-8, séparateur virgule, une ligne d'en-tête :
+## CSV format
+
+UTF-8, comma-separated, one header row:
 
 ```csv
 pattern,isRegex,description
@@ -32,88 +34,87 @@ pattern,isRegex,description
 DAN mode,false,Jailbreak DAN
 ```
 
-- `pattern` : le terme exact ou l'expression régulière.
-- `isRegex` : `true` ou `false`, comme le champ du même nom dans l'API Foundry.
-- `description` : documentation, ignorée à l'import.
+- `pattern`: the exact term or the regular expression.
+- `isRegex`: `true` or `false`, same as the field of the same name in the Foundry API.
+- `description`: documentation only, ignored on import.
 
-Les colonnes reprennent les champs de l'API Foundry (`pattern`, `isRegex`).
-Le format attendu par un éventuel import CSV dans le portail n'est pas documenté
-publiquement : si le portail demande un autre format, il suffit de supprimer ou
-renommer des colonnes.
+The columns follow the Foundry API fields (`pattern`, `isRegex`). The format
+expected by the portal's CSV import is not publicly documented: if the portal asks
+for different columns, simply remove or rename them.
 
-## Limites respectées
+## Limits
 
-D'après la documentation Microsoft (décembre 2026) :
+According to Microsoft's documentation (December 2026):
 
-- 10 000 termes maximum par blocklist dans Foundry / Azure OpenAI ; plusieurs blocklists peuvent être attachées au même filtre.
-- 1 000 caractères maximum par terme dans Foundry, **128** dans Azure AI Content Safety. Tous les motifs ici font 128 caractères ou moins, pour fonctionner dans les deux.
-- Nom de liste : caractères `0-9 A-Z a-z - . _ ~` uniquement.
-- Les termes deviennent actifs environ 5 minutes après l'ajout.
-- Les motifs sont sensibles à la casse par défaut : les regex commencent donc par `(?i)` quand la casse doit être ignorée.
-- Les ancres `^` et `$` peuvent mal se comporter en streaming : elles ne sont pas utilisées.
-- Dans Foundry, les blocklists ne s'appliquent qu'aux modèles Azure OpenAI.
+- Up to 10,000 terms per blocklist in Foundry / Azure OpenAI; several blocklists can be attached to the same filter.
+- Up to 1,000 characters per term in Foundry, **128** in Azure AI Content Safety. Every pattern here is 128 characters or less, so it works in both.
+- List names: only `0-9 A-Z a-z - . _ ~`.
+- Terms become active about 5 minutes after being added.
+- Patterns are case-sensitive by default, so regexes start with `(?i)` when case should be ignored.
+- Anchors `^` and `$` may misbehave in streaming, so they are not used.
+- In Foundry, blocklists only apply to Azure OpenAI models.
 
-## Importer dans Microsoft Foundry
+## Import into Microsoft Foundry
 
-Le script n'est pas obligatoire : le portail suffit pour un import ponctuel.
+The script is optional: the portal is enough for a one-off import.
 
-### Option 1 : portail (le plus simple)
+### Option 1: portal (simplest)
 
-Dans le portail Foundry, ouvrez **Guardrails + controls**, onglet **Blocklists**,
-créez une liste puis utilisez le bouton d'import pour charger le fichier CSV
-(ou ajoutez les termes un par un). Si le portail attend d'autres colonnes que
-`pattern,isRegex,description`, adaptez l'en-tête du fichier.
+In the Foundry portal, open **Guardrails + controls**, **Blocklists** tab, create a
+list, then use the import button to upload the CSV file (or add terms one by one).
+If the portal expects columns other than `pattern,isRegex,description`, adjust the
+file header.
 
-### Option 2 : script (automatisation, CI/CD, plusieurs ressources)
+### Option 2: script (automation, CI/CD, several resources)
 
 ```bash
 pip install azure-identity requests
 az login
 python3 tools/import_to_foundry.py \
-  --subscription <ID> --resource-group <RG> --account <RESSOURCE> \
+  --subscription <ID> --resource-group <RG> --account <RESOURCE> \
   csv/*.csv
 ```
 
-Ajoutez `--dry-run` pour voir les appels sans rien envoyer. Le script crée une
-blocklist par fichier (nom = nom du fichier) via l'API `raiBlocklists`.
+Add `--dry-run` to print the calls without sending anything. The script creates one
+blocklist per file (named after the file) through the `raiBlocklists` API.
 
-### Ensuite : attacher les listes à un filtre de contenu
+### Then: attach the lists to a content filter
 
-Dans **Content filters**, éditez ou créez un filtre, activez les blocklists voulues
-côté **entrée** (prompt) et/ou **sortie** (completion) comme indiqué dans le tableau,
-puis associez le filtre à vos déploiements.
+In **Content filters**, edit or create a filter, enable the blocklists you want on
+the **input** (prompt) and/or **output** (completion) side as shown in the table,
+then assign the filter to your deployments.
 
-## Tests et contributions
+## Tests and contributions
 
-`tools/build.py` contient la source de chaque liste avec des exemples qui doivent
-être bloqués et d'autres qui ne doivent pas l'être. Il régénère les CSV et échoue si
-un motif dépasse 128 caractères, si une regex est invalide ou si un exemple échoue :
+`tools/build.py` holds the source of every list, with samples that must be blocked
+and samples that must not. It regenerates the CSV files and fails if a pattern is
+longer than 128 characters, if a regex is invalid, or if a sample fails:
 
 ```bash
 python3 tools/build.py
 ```
 
-Les tests utilisent le moteur regex de Python. Le moteur de Foundry n'est pas
-documenté : testez dans votre ressource avant la production.
+Tests use Python's regex engine. Foundry's engine is not documented: test in your
+own resource before going to production.
 
-Pour proposer un motif : ajoutez-le dans `tools/build.py` avec au moins un exemple
-positif et un exemple négatif, puis relancez le script.
+To suggest a pattern, add it to `tools/build.py` with at least one positive and one
+negative sample, then run the script again.
 
-## Avertissements
+## Caveats
 
-- Une blocklist est un filet de sécurité simple, pas une défense complète. Combinez-la
-  avec Prompt Shields, les filtres de catégories et la validation côté application.
-- Les listes PII et secrets peuvent bloquer des usages légitimes (support client,
-  documentation technique). Appliquez-les d'abord en sortie et surveillez les faux positifs.
-- Les exemples de secrets dans les tests sont factices.
+- A blocklist is a simple safety net, not a complete defence. Combine it with
+  Prompt Shields, category filters and application-side validation.
+- The PII and secrets lists may block legitimate use (customer support, technical
+  documentation). Apply them to output first and watch for false positives.
+- Secret samples used in the tests are fake.
 
-## Licence
+## License
 
-- Listes (`csv/`) : [CC0 1.0](LICENSE-CC0), domaine public, sans condition.
-- Scripts (`tools/`) : [MIT](LICENSE-MIT).
+- Lists (`csv/`): [CC0 1.0](LICENSE-CC0), public domain, no conditions.
+- Scripts (`tools/`): [MIT](LICENSE-MIT).
 
-Ces licences s'appliquent à ce dossier et remplacent, pour son contenu, la licence
-placée à la racine du dépôt.
+These licenses apply to this folder and, for its contents, take precedence over the
+license at the root of the repository.
 
 ## Sources
 
