@@ -1,0 +1,36 @@
+name: "Blocklists: false positive"
+description: Report text wrongly blocked by an AI Foundry blocklist / Signaler un texte bloqué à tort
+title: "[Blocklists] False positive: "
+labels: ["blocklists", "false-positive"]
+body:
+  - type: dropdown
+    id: list
+    attributes:
+      label: List / Liste
+      options:
+        - prompt-injection-fr-en
+        - secrets-credentials
+        - pii-universal
+        - output-exfiltration
+        - dangerous-commands
+    validations:
+      required: true
+  - type: input
+    id: pattern
+    attributes:
+      label: Pattern that matched / Motif déclenché
+  - type: textarea
+    id: text
+    attributes:
+      label: Text wrongly blocked (anonymised) / Texte bloqué à tort (anonymisé)
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Applied to / Appliqué sur
+      options: ["Input (prompt) / Entrée", "Output (completion) / Sortie"]
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix / Correction proposée

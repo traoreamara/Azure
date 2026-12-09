@@ -96,8 +96,8 @@ python3 tools/build.py
 Les tests utilisent le moteur regex de Python. Le moteur de Foundry n'est pas
 documenté : testez dans votre ressource avant la production.
 
-Pour proposer un motif : ajoutez-le dans `tools/build.py` avec au moins un exemple
-positif et un exemple négatif, puis relancez le script.
+Les contributions sont bienvenues : voir [CONTRIBUTING.md](CONTRIBUTING.md#français) pour
+proposer un motif, signaler un faux positif ou ajouter une liste.
 
 ## Avertissements
 

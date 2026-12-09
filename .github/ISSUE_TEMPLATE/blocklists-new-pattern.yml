@@ -1,0 +1,62 @@
+name: "Blocklists: new pattern"
+description: Propose a new pattern or list for the AI Foundry blocklists / Proposer un nouveau motif ou une nouvelle liste
+title: "[Blocklists] New pattern: "
+labels: ["blocklists", "new-pattern"]
+body:
+  - type: dropdown
+    id: list
+    attributes:
+      label: List / Liste
+      options:
+        - prompt-injection-fr-en
+        - secrets-credentials
+        - pii-universal
+        - output-exfiltration
+        - dangerous-commands
+        - New list / Nouvelle liste
+    validations:
+      required: true
+  - type: input
+    id: pattern
+    attributes:
+      label: Pattern / Motif
+      description: Exact term or regex, 128 characters max / Terme exact ou regex, 128 caractères max
+    validations:
+      required: true
+  - type: dropdown
+    id: is_regex
+    attributes:
+      label: isRegex
+      options: ["true", "false"]
+    validations:
+      required: true
+  - type: textarea
+    id: block
+    attributes:
+      label: Must be blocked / Doit être bloqué
+      description: At least one fake example / Au moins un exemple factice
+    validations:
+      required: true
+  - type: textarea
+    id: allow
+    attributes:
+      label: Must NOT be blocked / Ne doit PAS être bloqué
+      description: At least one realistic legitimate example / Au moins un exemple légitime réaliste
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why / Pourquoi
+      description: Threat covered, references / Menace couverte, références
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks / Vérifications
+      options:
+        - label: No real secret or personal data in the examples / Aucun vrai secret ni donnée personnelle dans les exemples
+          required: true
+        - label: Not country-specific, or covers every country / Pas propre à un pays, ou couvre tous les pays
+          required: true
+        - label: I agree to release this pattern under CC0 1.0 / J'accepte de publier ce motif sous CC0 1.0
+          required: true

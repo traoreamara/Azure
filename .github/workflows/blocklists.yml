@@ -1,0 +1,27 @@
+name: Blocklists tests
+
+on:
+  pull_request:
+    paths: ["Azure-AI-Foundry/Blocklists/**"]
+  push:
+    branches: [main]
+    paths: ["Azure-AI-Foundry/Blocklists/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Azure-AI-Foundry/Blocklists
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate patterns and samples
+        run: python3 tools/build.py
+      - name: Check CSV files are up to date
+        run: git diff --exit-code -- csv/ || (echo "Run python3 tools/build.py and commit the regenerated csv/ files." && exit 1)

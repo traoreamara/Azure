@@ -97,8 +97,8 @@ python3 tools/build.py
 Tests use Python's regex engine. Foundry's engine is not documented: test in your
 own resource before going to production.
 
-To suggest a pattern, add it to `tools/build.py` with at least one positive and one
-negative sample, then run the script again.
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) to propose a pattern,
+report a false positive or add a list.
 
 ## Caveats
 
