@@ -1,5 +1,7 @@
 # Blocklists communautaires pour les guardrails d'IA (Microsoft Foundry et autres)
 
+*Français · [English](README.en.md)*
+
 Jeu de blocklists prêtes à importer, en CSV, pour compléter les filtres de contenu
 d'une plateforme d'IA. Version 0.3, langues français et anglais.
 
@@ -53,7 +55,16 @@ D'après la documentation Microsoft (décembre 2026) :
 
 ## Importer dans Microsoft Foundry
 
-### Option 1 : script
+Le script n'est pas obligatoire : le portail suffit pour un import ponctuel.
+
+### Option 1 : portail (le plus simple)
+
+Dans le portail Foundry, ouvrez **Guardrails + controls**, onglet **Blocklists**,
+créez une liste puis utilisez le bouton d'import pour charger le fichier CSV
+(ou ajoutez les termes un par un). Si le portail attend d'autres colonnes que
+`pattern,isRegex,description`, adaptez l'en-tête du fichier.
+
+### Option 2 : script (automatisation, CI/CD, plusieurs ressources)
 
 ```bash
 pip install azure-identity requests
@@ -65,11 +76,6 @@ python3 tools/import_to_foundry.py \
 
 Ajoutez `--dry-run` pour voir les appels sans rien envoyer. Le script crée une
 blocklist par fichier (nom = nom du fichier) via l'API `raiBlocklists`.
-
-### Option 2 : portail
-
-Dans le portail Foundry, ouvrez **Guardrails + controls**, onglet **Blocklists**,
-créez une liste puis ajoutez les termes (ou importez le fichier si le portail le propose).
 
 ### Ensuite : attacher les listes à un filtre de contenu
 
